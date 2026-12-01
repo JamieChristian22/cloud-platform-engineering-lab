@@ -15,6 +15,20 @@
 2. [02-multi-account-governance-platform](<02-multi-account-governance-platform>)
 3. [03-shared-services-platform](<03-shared-services-platform>)
 4. [04-enterprise-observability-platform](<04-enterprise-observability-platform>)
+5. [05 — AWS VPC Terraform lab](05-aws-vpc-terraform-lab/README.md) — isolated root with mocked network/security tests and offline observability exercises.
+
+### Review without deploying infrastructure
+
+For a focused technical review, begin with the fifth project:
+
+| Review area | Source | What it establishes |
+| --- | --- | --- |
+| Network design | [Architecture](05-aws-vpc-terraform-lab/architecture/README.md) | Intended topology, resource relationships and limitations |
+| Infrastructure tests | [Network tests](05-aws-vpc-terraform-lab/tests/network.tftest.hcl) · [Security tests](05-aws-vpc-terraform-lab/tests/security.tftest.hcl) | Assertions against mocked Terraform resources, not live connectivity |
+| Security assessment | [Assessment](05-aws-vpc-terraform-lab/security/SECURITY_ASSESSMENT.md) | Documented scanner findings and remaining limitations |
+| Operations | [Incident runbook](05-aws-vpc-terraform-lab/docs/security-incident-runbook.md) · [Observability exercise](05-aws-vpc-terraform-lab/observability/README.md) | Simulated troubleshooting and synthetic log analysis |
+
+Use the project's documented local validation commands or inspect the Actions results for the specific commit under review. Do not apply or destroy cloud resources during a portfolio review.
 
 ## Asset source and redistribution review
 
