@@ -2,7 +2,7 @@
 
 Platform engineering portfolio covering Terraform infrastructure as code, landing zones, shared services, Kubernetes, governance and observability across AWS, Azure and Google Cloud. These are production-inspired labs; inspect each project for implementation, test and deployment scope.
 
-**Explore related projects:** [AWS VPC Terraform lab](https://github.com/JamieChristian22/aws-vpc-terraform-lab) · [Multi-cloud DevOps projects](https://github.com/JamieChristian22/multi-cloud-devops-engineering-projects).
+**Explore related projects:** [AWS VPC Terraform lab](05-aws-vpc-terraform-lab/README.md) · [Multi-cloud DevOps projects](https://github.com/JamieChristian22/multi-cloud-devops-engineering-projects).
 
 [Recruiter quick-start guide](https://github.com/JamieChristian22/JamieChristian22/blob/main/RECRUITER_START_HERE.md) · [Portfolio website](https://jamiechristian22.github.io/)
 
@@ -209,9 +209,15 @@ Key Topics
 
 ---
 
+## 05 — AWS VPC Terraform Lab
+
+Start with the [isolated AWS VPC lab](05-aws-vpc-terraform-lab/README.md) for a reviewable two-AZ network design, mocked Terraform tests, security policy checks and offline Flow Logs analysis. This lab does not provision compute or a Kubernetes cluster; local validation does not require AWS credentials.
+
+---
+
 # ☸ Kubernetes
 
-Every project includes Kubernetes resources demonstrating enterprise platform operations.
+The platform projects include Kubernetes examples demonstrating enterprise platform operations; coverage varies by project.
 
 Examples include:
 
@@ -260,7 +266,7 @@ The previously published Secrets Manager secret-value screenshot has been withdr
 
 # 📸 Evidence
 
-Each project contains evidence demonstrating deployment and validation.
+Evidence varies by project: historical console captures, architecture diagrams, source-level checks and simulated exercises do not establish that the current revision has been deployed or validated in a live cloud. Check the project-specific evidence and the commit associated with each CI run before drawing conclusions.
 
 Typical evidence includes:
 
