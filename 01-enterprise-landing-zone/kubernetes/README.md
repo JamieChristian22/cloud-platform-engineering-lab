@@ -111,3 +111,7 @@ cd kubernetes
 - Autoscaling
 - Operational runbooks
 - Kustomize environment management
+
+### NGINX writable scratch space
+
+The workload keeps its root filesystem read-only and runs as UID/GID 101. A pod-local `emptyDir` mounted at `/tmp` (64 MiB size limit) holds generated HTML, NGINX configuration, PID and temporary files. It is ephemeral, not persistent storage. The shell replaces itself with NGINX for signal handling. Static manifest rendering and repository contract tests do not prove container startup; verify readiness and rollout in an explicitly authorized cluster before claiming runtime success.
