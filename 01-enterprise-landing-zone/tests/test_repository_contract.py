@@ -76,5 +76,13 @@ class LandingZoneContract(unittest.TestCase):
         self.assertIn('- [ ] Infrastructure apply', evidence)
         self.assertIn('- [ ] CloudTrail', evidence)
 
+    def test_nginx_readonly_root_has_writable_tmp(self):
+        deployment = (ROOT / "kubernetes" / "base" / "deployment.yaml").read_text()
+        self.assertIn("readOnlyRootFilesystem: true", deployment)
+        self.assertIn("runAsNonRoot: true", deployment)
+        self.assertIn("name: nginx-tmp\n          emptyDir:\n            sizeLimit: 64Mi", deployment)
+        self.assertIn("name: nginx-tmp\n              mountPath: /tmp", deployment)
+        self.assertIn("exec nginx -c /tmp/nginx.conf", deployment)
+
 if __name__ == "__main__":
     unittest.main()
