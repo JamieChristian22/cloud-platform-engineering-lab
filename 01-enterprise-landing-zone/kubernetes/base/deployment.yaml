@@ -31,6 +31,10 @@ spec:
         runAsUser: 101
         runAsGroup: 101
         fsGroup: 101
+      volumes:
+        - name: nginx-tmp
+          emptyDir:
+            sizeLimit: 64Mi
       containers:
         - name: enterprise-web
           image: nginx:1.27-alpine
@@ -76,7 +80,10 @@ spec:
                 }
               }
               NGINX
-              nginx -c /tmp/nginx.conf -g 'daemon off;'
+              exec nginx -c /tmp/nginx.conf -g 'daemon off;'
+          volumeMounts:
+            - name: nginx-tmp
+              mountPath: /tmp
           resources:
             requests:
               cpu: 100m
